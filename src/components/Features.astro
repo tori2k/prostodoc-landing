@@ -1,0 +1,30 @@
+---
+import { features } from "@/content";
+---
+
+<section id="features" class="py-24 md:py-32 relative">
+  <div class="container-x">
+    <div class="max-w-3xl mb-14 reveal">
+      <span class="section-eyebrow mb-5">Возможности</span>
+      <h2 class="font-display text-4xl md:text-6xl font-bold tracking-tight leading-[1.05] mt-4">
+        Шесть инструментов в одном боте
+      </h2>
+      <p class="text-lg text-ink-soft leading-relaxed mt-5 max-w-2xl">
+        Хватает на 80% задач малого бизнеса, ИП и фрилансеров.
+        Остальное — отдадите живому юристу со списком конкретных вопросов.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {
+        features.map((f, i) => (
+          <article class="card reveal" style={`transition-delay: ${i * 0.05}s`}>
+            <div class="text-3xl mb-4">{f.icon}</div>
+            <h3 class="font-display text-xl font-semibold mb-3">{f.title}</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">{f.desc}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

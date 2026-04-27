@@ -1,0 +1,47 @@
+---
+import { templates, config } from "@/content";
+---
+
+<section id="templates" class="py-24 md:py-32 relative">
+  <div class="container-x">
+    <div class="grid lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-5 reveal">
+        <span class="section-eyebrow mb-5">Шаблоны</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold leading-[1.05] mt-4 mb-6">
+          9 готовых типов&nbsp;— один клик и&nbsp;вопросы
+        </h2>
+        <p class="text-ink-soft leading-relaxed mb-8">
+          Выбираете кнопкой — бот задаёт несколько вопросов про вашу задачу
+          и готовит договор по российским стандартам:
+          адекватные штрафы, корректные формулировки про УСН и НДС,
+          молчаливая приёмка, автозамещение разрешения споров.
+        </p>
+        <p class="text-ink-soft leading-relaxed mb-8">
+          Если ваш случай нестандартный — кнопка
+          <span class="text-ink">«Описать своими словами»</span>.
+          Просто пишете, что нужно — AI разберётся.
+        </p>
+        <a href={config.botUrl} target="_blank" rel="noopener" class="btn btn-ghost">
+          Посмотреть все шаблоны
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {
+            templates.map((t, i) => (
+              <div
+                class="reveal card flex items-center gap-4 hover:border-accent/50"
+                style={`padding: 1rem 1.25rem; transition-delay: ${i * 0.04}s`}
+              >
+                <div class="text-2xl flex-none">{t.icon}</div>
+                <div class="font-medium text-sm">{t.name}</div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

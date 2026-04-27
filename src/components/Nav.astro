@@ -1,0 +1,30 @@
+---
+import { config } from "@/content";
+const links = [
+  { href: "#features",  label: "Возможности" },
+  { href: "#templates", label: "Шаблоны" },
+  { href: "#demo",      label: "Демо" },
+  { href: "#pricing",   label: "Тарифы" },
+  { href: "#faq",       label: "Вопросы" },
+];
+---
+
+<nav class="fixed top-0 left-0 right-0 z-40 backdrop-blur-xl bg-bg/70 border-b border-line">
+  <div class="container-x flex items-center justify-between h-16">
+    <a href="#top" class="flex items-center gap-2">
+      <span class="text-xl">📄</span>
+      <span class="font-display font-bold text-lg tracking-tight">{config.brandName}</span>
+    </a>
+    <ul class="hidden md:flex items-center gap-8 text-sm text-ink-soft">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} class="hover:text-accent transition">{l.label}</a>
+        </li>
+      ))}
+    </ul>
+    <a href={config.botUrl} target="_blank" rel="noopener" class="btn btn-primary text-sm">
+      Открыть в Telegram
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</nav>

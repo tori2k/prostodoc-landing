@@ -1,0 +1,57 @@
+---
+import { config, stats } from "@/content";
+---
+
+<section id="top" class="relative pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden">
+  <div class="absolute inset-0 bg-grid"></div>
+  <div class="glow w-[500px] h-[500px] bg-accent top-[-100px] left-[10%]"></div>
+  <div class="glow w-[400px] h-[400px] bg-accent-2/40 bottom-[-80px] right-[5%]"></div>
+
+  <div class="relative container-x">
+    <div class="max-w-4xl">
+      <div class="reveal section-eyebrow mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+        AI · Telegram · Российское право
+      </div>
+
+      <h1 class="reveal font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] tracking-tight mb-7">
+        Договор —
+        <br />
+        <span class="text-accent">проверен и составлен</span>
+        <br />
+        за 30 секунд.
+      </h1>
+
+      <p class="reveal text-lg md:text-xl text-ink-soft leading-relaxed max-w-2xl mb-10">
+        AI-юрист в Telegram. Кидаете чужой договор — находит риски с цитатами.
+        Описываете задачу — отдаёт готовый Word и PDF. Без юр-жаргона,
+        без подписки на пять лет вперёд.
+      </p>
+
+      <div class="reveal flex flex-col sm:flex-row gap-3 mb-16">
+        <a href={config.botUrl} target="_blank" rel="noopener" class="btn btn-primary text-base px-8 py-4">
+          Открыть бота
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#demo" class="btn btn-ghost text-base px-8 py-4">
+          Посмотреть пример
+        </a>
+      </div>
+
+      <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-6 pt-10 border-t border-line">
+        {
+          stats.map((s) => (
+            <div>
+              <div class="font-display text-3xl md:text-4xl font-bold text-accent mb-2">
+                {s.num}
+              </div>
+              <div class="text-sm text-ink-soft whitespace-pre-line leading-snug">
+                {s.label}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

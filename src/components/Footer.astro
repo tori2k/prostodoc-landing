@@ -1,0 +1,32 @@
+---
+import { config } from "@/content";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line py-10">
+  <div class="container-x flex flex-col md:flex-row gap-6 justify-between items-start md:items-center">
+    <div class="flex items-center gap-2">
+      <span class="text-xl">📄</span>
+      <span class="font-display font-bold">{config.brandName}</span>
+      <span class="text-ink-mute text-sm">·</span>
+      <span class="text-ink-mute text-sm">{config.tagline}</span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-soft">
+      <a href={config.botUrl} target="_blank" rel="noopener" class="hover:text-accent transition">
+        Telegram
+      </a>
+      <a href="#faq" class="hover:text-accent transition">FAQ</a>
+      <span class="text-ink-mute">© {year}</span>
+    </div>
+  </div>
+
+  <div class="container-x mt-6 text-xs text-ink-mute leading-relaxed">
+    <p>
+      ProstoDoc — AI-помощник, который работает на основе технологии
+      Anthropic Claude. Анализ договоров — рекомендация, не юридическая
+      консультация. По крупным сделкам (свыше 1 млн ₽, недвижимость, IP)
+      рекомендуется дополнительно показать договор практикующему юристу.
+    </p>
+  </div>
+</footer>

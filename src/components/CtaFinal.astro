@@ -1,0 +1,27 @@
+---
+import { config } from "@/content";
+---
+
+<section class="py-24 md:py-32 relative overflow-hidden">
+  <div class="glow w-[600px] h-[600px] bg-accent/40 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+  <div class="relative container-x text-center max-w-3xl mx-auto reveal">
+    <h2 class="font-display text-4xl md:text-6xl font-bold leading-[1.05] mb-7">
+      Попробуйте сейчас.<br/>
+      <span class="text-accent">Первая проверка — бесплатно.</span>
+    </h2>
+    <p class="text-lg text-ink-soft mb-10">
+      Один клик — и вы в Telegram. Никакой регистрации,
+      никаких форм. Открыли договор — получили отчёт за минуту.
+    </p>
+    <a
+      href={config.botUrl}
+      target="_blank"
+      rel="noopener"
+      class="btn btn-primary text-base px-10 py-4"
+    >
+      Открыть в Telegram
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>

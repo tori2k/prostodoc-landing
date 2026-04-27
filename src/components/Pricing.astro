@@ -1,0 +1,72 @@
+---
+import { tiers, config } from "@/content";
+---
+
+<section id="pricing" class="py-24 md:py-32 relative">
+  <div class="container-x">
+    <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+      <span class="section-eyebrow mb-5">Тарифы</span>
+      <h2 class="font-display text-4xl md:text-6xl font-bold leading-[1.05] mt-4 mb-6">
+        Прозрачно. Без сюрпризов.
+      </h2>
+      <p class="text-lg text-ink-soft">
+        Все тарифы — месячная подписка. Отмена в любой момент,
+        деньги до конца месяца — ваши.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5 max-w-6xl mx-auto">
+      {
+        tiers.map((t, i) => (
+          <article
+            class:list={[
+              "reveal card relative flex flex-col",
+              t.accent && "border-accent/50 bg-accent/5",
+            ]}
+            style={`transition-delay: ${i * 0.08}s; padding: 2rem;`}
+          >
+            {t.badge && (
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 text-xs font-semibold tracking-wider uppercase rounded-full bg-accent text-bg">
+                {t.badge}
+              </div>
+            )}
+
+            <div class="font-display text-2xl font-bold mb-2">{t.name}</div>
+            <div class="text-sm text-ink-soft mb-6">{t.desc}</div>
+
+            <div class="mb-6">
+              <div class="flex items-baseline gap-2">
+                <span class="font-display text-5xl font-bold tabular-nums">
+                  {t.price.toLocaleString("ru-RU")}
+                </span>
+                <span class="text-ink-soft">₽ / мес</span>
+              </div>
+            </div>
+
+            <ul class="space-y-3 mb-8 flex-1">
+              {t.features.map((f) => (
+                <li class="flex gap-3 text-sm text-ink-soft">
+                  <span class="text-accent flex-none">✓</span>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={config.botUrl}
+              target="_blank"
+              rel="noopener"
+              class:list={["btn", t.accent ? "btn-primary" : "btn-ghost", "w-full"]}
+            >
+              {t.cta}
+            </a>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="text-center text-sm text-ink-mute mt-10 reveal">
+      Начать можно бесплатно — первая проверка и первый договор без оплаты.
+    </p>
+  </div>
+</section>

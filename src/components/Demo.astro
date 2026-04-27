@@ -1,0 +1,52 @@
+---
+import { reviewExample } from "@/content";
+
+// Подсветка строк в стиле бота
+const lines = reviewExample.split("\n").map((l) => {
+  let cls = "text-ink-soft";
+  if (l.startsWith("📋") || l.startsWith("👤") || l.startsWith("🎯")) cls = "text-ink";
+  if (l.startsWith("⚠️") || l.startsWith("❌") || l.startsWith("✅") || l.startsWith("💡"))
+    cls = "text-accent font-semibold mt-3";
+  if (l.includes("🔴")) cls = "text-red-400 font-semibold";
+  if (l.startsWith('"') || l.startsWith("«")) cls = "text-ink-soft italic pl-3 border-l border-line-2";
+  return { text: l, cls };
+});
+---
+
+<section id="demo" class="py-24 md:py-32 relative">
+  <div class="absolute inset-0 bg-grid opacity-50"></div>
+  <div class="glow w-[500px] h-[500px] bg-accent/30 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+  <div class="relative container-x">
+    <div class="max-w-3xl mx-auto text-center mb-12 reveal">
+      <span class="section-eyebrow mb-5">Демо</span>
+      <h2 class="font-display text-4xl md:text-6xl font-bold leading-[1.05] mt-4 mb-6">
+        Так выглядит отчёт<br/>после <span class="text-accent">проверки договора</span>
+      </h2>
+      <p class="text-lg text-ink-soft">
+        Реальный пример: договор подряда на разработку сайта,
+        проверен с позиции Исполнителя.
+      </p>
+    </div>
+
+    <div class="reveal max-w-3xl mx-auto">
+      <div class="card p-0 overflow-hidden border-line-2">
+        <div class="flex items-center gap-2 px-5 py-3 border-b border-line bg-bg-2">
+          <div class="flex gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-red-500/60"></span>
+            <span class="w-3 h-3 rounded-full bg-yellow-500/60"></span>
+            <span class="w-3 h-3 rounded-full bg-green-500/60"></span>
+          </div>
+          <div class="text-xs text-ink-mute ml-3">@prostodoc_bot</div>
+        </div>
+        <div class="p-6 md:p-8 font-mono text-sm leading-relaxed whitespace-pre-wrap">
+          {
+            lines.map((l) => (
+              <div class={l.cls}>{l.text || " "}</div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

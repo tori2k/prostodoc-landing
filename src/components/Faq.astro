@@ -1,0 +1,36 @@
+---
+import { faq } from "@/content";
+---
+
+<section id="faq" class="py-24 md:py-32 relative">
+  <div class="container-x">
+    <div class="grid lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-4 reveal">
+        <span class="section-eyebrow mb-5">Вопросы</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold leading-[1.05] mt-4 mb-6">
+          Частые вопросы
+        </h2>
+        <p class="text-ink-soft leading-relaxed">
+          Не нашли свой? Напишите в боте — отвечу лично.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 space-y-2">
+        {
+          faq.map((item, i) => (
+            <details class="reveal card group" open={i === 0}>
+              <summary class="flex items-start justify-between gap-4 cursor-pointer list-none">
+                <span class="font-semibold text-lg pr-4">{item.q}</span>
+                <span
+                  class="flex-none w-8 h-8 rounded-full border border-line-2 flex items-center justify-center text-accent transition group-open:rotate-45"
+                  aria-hidden="true"
+                >+</span>
+              </summary>
+              <p class="text-ink-soft mt-4 leading-relaxed">{item.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
